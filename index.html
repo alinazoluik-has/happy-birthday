@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Письмо для папы</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="intro" id="intro">
+
+        <div class="envelope-container">
+
+            <div class="envelope" id="envelope">
+
+                <div class="envelope-back"></div>
+
+                <div class="letter"></div>
+
+                <div class="envelope-pocket"></div>
+
+                <div class="envelope-flap"></div>
+
+                <div class="seal">✦</div>
+
+            </div>
+
+        </div>
+
+        <h1>Тебе письмо!</h1>
+
+        <p></p>
+
+        <button id="openButton">
+            Открыть письмо
+        </button>
+
+    </main>
+    <!-- ВТОРОЙ ЭКРАН: ОТКРЫТКА -->
+
+    <main class="letter-screen" id="letterScreen">
+
+        <div class="scrapbook">
+            <div class="postage-stamp">
+                <span>✦</span>
+                <small>🎂</small>
+                <span>✦</span>
+            </div>
+
+            <p class="eyebrow">НЕБОЛЬШАЯ ПРАЗДНИЧНАЯ ОТКРЫТКА · ДЛЯ ТЕБЯ</p>
+
+            <h1>С днём рождения, папа!</h1>
+
+            <div class="ornament">✦ ❧ ✦</div>
+
+            <section class="greeting">
+                <p class="greeting-title">Дорогой папа!</p>
+
+                <p>
+                    Сегодня твой особенный день, и мне хочется пожелать тебе много хорошего. Пусть в жизни будет больше радости, спокойствия и приятных моментов.
+                </p>
+
+                <p>
+                    Желаю крепкого здоровья, сил, вдохновения и исполнения задуманного. Пусть каждый новый день приносит что-нибудь хорошее.
+                </p>
+
+                <p>
+                    Спасибо тебе за заботу, поддержку и всё, что ты для нас делаешь.
+                </p>
+            </section>
+
+            <div class="section-divider">
+                ✧ ВОСПОМИНАНИЯ ✧
+            </div>
+
+            <h2>Ты не особо любишь фоткаться, но я кое что нарыла</h2>
+
+            <div class="photo-gallery">
+
+                <div class="photo-card">
+                    <img src="images/photo1.jpeg" alt="Семейное фото">
+                    <p>Один из дней</p>
+                </div>
+
+                <div class="photo-card">
+                    <img src="images/photo2.jpeg" alt="Семейное фото">
+                    <p>Хорошее воспоминание</p>
+                </div>
+
+                <div class="photo-card">
+                    <img src="images/photo3.jpeg" alt="Семейное фото">
+                    <p>Недавняя прогулка)</p>
+                </div>
+
+            </div>
+
+            <div class="closing">
+
+                <div class="ornament">❧</div>
+
+                <p>
+                    Пусть впереди будет ещё много счастливых лет и интересных историй.
+                </p>
+
+                <h2>От Алины</h2>
+
+            </div>
+
+            <p class="footer-note">
+                MADE WITH LOVE · FOR DAD
+            </p>
+
+        </div>
+
+    </main>
+    <!-- ОКНО ПРОСМОТРА ФОТОГРАФИЙ -->
+
+    <div class="lightbox" id="lightbox">
+
+        <button class="lightbox-close" id="lightboxClose">
+        &times;
+    </button>
+
+        <button class="lightbox-arrow prev" id="prevPhoto">
+        &#10094;
+    </button>
+
+        <img src="" alt="Увеличенная фотография" id="lightboxImage">
+
+        <button class="lightbox-arrow next" id="nextPhoto">
+        &#10095;
+    </button>
+
+        <div class="photo-counter" id="photoCounter">
+            1 / 3
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

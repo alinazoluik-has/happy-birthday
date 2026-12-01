@@ -1,0 +1,587 @@
+/* Общие настройки */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #183c2d;
+    color: #f3ead7;
+    font-family: Georgia, serif;
+}
+
+
+/* Первый экран */
+
+.intro {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+}
+
+
+/* Конверт */
+
+.envelope-container {
+    perspective: 1000px;
+    margin-bottom: 35px;
+}
+
+.envelope {
+    position: relative;
+    width: 280px;
+    height: 185px;
+    background: #d9c7a1;
+    box-shadow: 0 15px 35px #0b2118;
+}
+
+.envelope {
+    position: relative;
+    width: 280px;
+    height: 185px;
+    perspective: 1000px;
+}
+
+
+/* Задняя часть */
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #c9b58e;
+    z-index: 1;
+}
+
+
+/* Письмо */
+
+.letter {
+    position: absolute;
+    width: 85%;
+    height: 90%;
+    left: 7.5%;
+    top: 5%;
+    background: #f4ead5;
+    z-index: 2;
+    transition: transform 1.2s ease;
+    box-shadow: 0 2px 8px #0002;
+}
+
+
+/* Передний карман */
+
+.envelope-pocket {
+    position: absolute;
+    inset: 0;
+    background: #d9c7a1;
+    clip-path: polygon( 0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+    z-index: 3;
+}
+
+
+/* Верхний клапан */
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #e8d8b8;
+    clip-path: polygon( 0 0, 100% 0, 50% 65%);
+    transform-origin: top;
+    transition: transform 0.9s ease;
+    z-index: 4;
+}
+
+
+/* Печать */
+
+.seal {
+    position: absolute;
+    width: 42px;
+    height: 42px;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #843e35;
+    color: #f5dfae;
+    z-index: 5;
+    transition: opacity 0.4s;
+}
+
+
+/* Анимация */
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .letter {
+    transform: translateY(-85px);
+}
+
+.envelope.open .seal {
+    opacity: 0;
+}
+
+
+/* Заголовок */
+
+h1 {
+    font-size: 42px;
+    font-weight: normal;
+    margin: 10px 0;
+}
+
+p {
+    color: #5a4d2f;
+    font-size: 19px;
+}
+
+
+/* Кнопка */
+
+button {
+    margin-top: 25px;
+    padding: 14px 32px;
+    border: 1px solid #c9ad69;
+    background: transparent;
+    color: #f3ead7;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #c9ad69;
+    color: #183c2d;
+}
+
+
+/* Адаптация для телефона */
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 34px;
+    }
+    .envelope {
+        width: 260px;
+        height: 170px;
+    }
+}
+
+
+/* Открытие конверта */
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope.open .letter {
+    transform: translateY(-110px);
+    z-index: 2;
+}
+
+
+/* ВТОРОЙ ЭКРАН */
+
+.letter-screen {
+    display: none;
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    padding: 45px 18px;
+    background-color: #183c2d;
+    overflow: hidden;
+}
+
+.letter-screen.show {
+    display: block;
+    animation: pageAppear 1.2s ease both;
+}
+
+@keyframes pageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Лист альбома */
+
+.scrapbook {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 55px 45px;
+    background-color: #eee5d2;
+    color: #344536;
+    box-shadow: 0 15px 40px #0b2118;
+    position: relative;
+}
+
+
+/* Заголовки */
+
+.eyebrow {
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #8b805e;
+}
+
+.scrapbook h1 {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+.ornament {
+    text-align: center;
+    font-size: 30px;
+    color: #9c8050;
+    margin: 25px 0;
+}
+
+
+/* Поздравление */
+
+.greeting {
+    max-width: 570px;
+    margin: 35px auto;
+    font-size: 20px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.greeting-title {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+
+/* Разделитель */
+
+.section-divider {
+    text-align: center;
+    color: #9b8351;
+    letter-spacing: 3px;
+    margin: 45px 0 20px;
+}
+
+.scrapbook h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    text-align: center;
+}
+
+
+/* Фотографии */
+
+.photo-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 25px;
+    margin: 35px 0;
+}
+
+.photo-card {
+    width: 190px;
+    padding: 10px 10px 5px;
+    background: #fffdf5;
+    box-shadow: 2px 5px 12px #0002;
+    transform: rotate(-3deg);
+}
+
+.photo-card:nth-child(2) {
+    transform: rotate(3deg);
+    margin-top: 20px;
+}
+
+.photo-card:nth-child(3) {
+    transform: rotate(-2deg);
+}
+
+.photo-card img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    cursor: zoom-in;
+    transition: transform 0.3s ease;
+}
+
+.photo-card img:hover {
+    transform: scale(1.03);
+}
+
+.photo-card p {
+    text-align: center;
+    color: #71674e;
+    font-size: 15px;
+}
+
+
+/* Завершение */
+
+.closing {
+    max-width: 500px;
+    margin: 55px auto 20px;
+    text-align: center;
+    font-size: 21px;
+    line-height: 1.7;
+}
+
+.closing h2 {
+    font-size: 27px;
+    margin-top: 30px;
+}
+
+.footer-note {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #978867;
+    margin-top: 55px;
+}
+
+
+/* Телефоны */
+
+@media (max-width: 600px) {
+    .letter-screen {
+        padding: 20px 12px;
+    }
+    .scrapbook {
+        padding: 35px 20px;
+    }
+    .scrapbook h1 {
+        font-size: 32px;
+    }
+    .greeting {
+        font-size: 18px;
+    }
+    .photo-card {
+        width: min(100%, 220px);
+    }
+}
+
+
+/* Окно увеличенной фотографии */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(8, 22, 15, 0.94);
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.lightbox.active {
+    display: flex;
+    opacity: 1;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+    border: 8px solid #eee5d2;
+    box-shadow: 0 10px 40px #0008;
+    animation: zoomIn 0.3s ease;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    color: #eee5d2;
+    background: transparent;
+    font-size: 42px;
+    cursor: pointer;
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0.85);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+
+/* Стрелки галереи */
+
+.lightbox-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+    padding: 12px 17px;
+    border: 1px solid #c9ad69;
+    background: rgba(238, 229, 210, 0.12);
+    color: #eee5d2;
+    font-size: 24px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.lightbox-arrow:hover {
+    background: #c9ad69;
+    color: #183c2d;
+}
+
+.lightbox-arrow.prev {
+    left: 25px;
+}
+
+.lightbox-arrow.next {
+    right: 25px;
+}
+
+
+/* Счётчик фотографий */
+
+.photo-counter {
+    position: absolute;
+    bottom: 20px;
+    color: #eee5d2;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+
+/* Адаптация для телефона */
+
+@media (max-width: 600px) {
+    .lightbox-arrow {
+        top: auto;
+        bottom: 12px;
+        transform: none;
+    }
+    .lightbox-arrow.prev {
+        left: 25%;
+    }
+    .lightbox-arrow.next {
+        right: 25%;
+    }
+    .photo-counter {
+        bottom: 25px;
+    }
+}
+
+
+/* Почтовая марка */
+
+.postage-stamp {
+    position: absolute;
+    top: 22px;
+    right: 25px;
+    width: 85px;
+    height: 100px;
+    border: 2px dashed #9b8351;
+    background: #e3d6b9;
+    color: #806b43;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transform: rotate(7deg);
+    opacity: 0.85;
+}
+
+.postage-stamp span {
+    font-size: 13px;
+}
+
+.postage-stamp small {
+    font-size: 30px;
+    letter-spacing: 1px;
+}
+
+
+/* Декоративный бумажный скотч */
+
+.photo-card {
+    position: relative;
+}
+
+.photo-card::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-4deg);
+    width: 65px;
+    height: 22px;
+    background: rgba(205, 184, 137, 0.65);
+    z-index: 2;
+}
+
+
+/* Разный наклон скотча */
+
+.photo-card:nth-child(2)::before {
+    transform: translateX(-50%) rotate(5deg);
+}
+
+.photo-card:nth-child(3)::before {
+    transform: translateX(-50%) rotate(-8deg);
+}
+
+
+/* Лёгкое мерцание фона */
+
+.letter-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(circle, rgba(235, 220, 174, 0.8) 1px, transparent 2px), radial-gradient(circle, rgba(235, 220, 174, 0.5) 1px, transparent 2px), radial-gradient(circle, rgba(255, 255, 255, 0.5) 1px, transparent 2px);
+    background-size: 130px 130px, 190px 190px, 250px 250px;
+    background-position: 0 0, 60px 80px, 120px 30px;
+    animation: shimmer 6s ease-in-out infinite alternate;
+}
+
+@keyframes shimmer {
+    from {
+        opacity: 0.15;
+    }
+    to {
+        opacity: 0.55;
+    }
+}
+
+.scrapbook {
+    position: relative;
+    z-index: 1;
+}
