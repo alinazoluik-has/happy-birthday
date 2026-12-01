@@ -498,6 +498,35 @@ button:hover {
 }
 
 
+/* Почтовая марка */
+
+.postage-stamp {
+    position: absolute;
+    top: 22px;
+    right: 25px;
+    width: 85px;
+    height: 100px;
+    border: 2px dashed #9b8351;
+    background: #e3d6b9;
+    color: #806b43;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transform: rotate(7deg);
+    opacity: 0.85;
+}
+
+.postage-stamp span {
+    font-size: 13px;
+}
+
+.postage-stamp small {
+    font-size: 30px;
+    letter-spacing: 1px;
+}
+
 
 /* Декоративный бумажный скотч */
 
